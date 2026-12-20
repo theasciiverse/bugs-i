@@ -1,3 +1,11 @@
+.. image:: https://asciiverse.sh/img/logo.png
+   :alt: Asciiverse: where text comes alive
+   :width: 396
+   :align: center
+   :target: https://asciiverse.sh
+
+Part of `Asciiverse <https://asciiverse.sh>`_, a free collection of over 400 terminal games and programs, old and new, installed and launched by one small client, `av <https://asciiverse.sh/get-av.html>`_.
+
 .. note::
 
    **Play it with Asciiverse.** With `av <https://asciiverse.sh>`_, the
