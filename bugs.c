@@ -43,6 +43,13 @@ static int best_path(char *buf, size_t len, int make)
     const char *data = getenv("XDG_DATA_HOME");
     const char *home = getenv("HOME");
     char dir[4096];
+#ifdef _WIN32
+    /* Asciiverse: no HOME on Windows; the player's folder is %APPDATA% */
+    const char *appdata = getenv("APPDATA");
+    if (appdata != NULL && appdata[0] != '\0')
+        snprintf(dir, sizeof dir, "%s/bugs-i", appdata);
+    else
+#endif
     if (data != NULL && data[0] == '/')
         snprintf(dir, sizeof dir, "%s/bugs-i", data);
     else if (home != NULL && home[0] != '\0')

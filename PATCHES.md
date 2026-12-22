@@ -80,8 +80,7 @@ kept.
   in Alpine) and macOS (x86-64 and ARM64, the system ncurses), with the
   game as `bugs-i`, the READMEs and this file, plus SHA256SUMS; and .deb,
   .rpm, .apk and Arch packages of the static Linux binary by nfpm
-  (`asciiverse/nfpm.yaml`): `/usr/bin/bugs-i`, no menu entry. No Windows
-  (POSIX signals, getuid, mkdir). Runs on tags `*-av.*`.
+  (`asciiverse/nfpm.yaml`): `/usr/bin/bugs-i`, no menu entry. Runs on tags `*-av.*`.
 - `asciiverse/bot.py`, a player that reads the board from a tmux pane and
   places each piece, used for testing and the preview;
   `asciiverse/record-preview.sh` records `asciiverse/bugs-i.cast` with it
@@ -93,3 +92,25 @@ kept.
   from 1x1 to 150x45, under AddressSanitizer and UBSan: no report (UBSan
   found the shrunken-board fault above). Static musl build in Alpine 3.22
   (282 KB). macOS not built here.
+
+## Windows
+
+Windows x64 (`x86_64-pc-windows-gnu`) and ARM64 (`aarch64-pc-windows-gnu`),
+added 2026-12-22, built by `asciiverse/build-windows.sh` in MSYS2 with clang
+(UCRT64 on `windows-2025`, CLANGARM64 on `windows-11-arm`) and zipped with
+the program at the top. It draws in the Windows console through PDCurses
+3.9 (`asciiverse/win-pdcurses.sh`, pinned by its commit, linked in
+statically, so the program needs only Windows' own DLLs). Packaging files:
+
+- `asciiverse/win-compat.h`, included before every file: what the code
+  needs from POSIX and MinGW's C library does not have (`mkdir()` with a
+  mode, `drand48()`, `srandom()`, signal numbers Windows lacks, user ids).
+- `asciiverse/win/`: stand-ins for Unix-only headers (`pwd.h` answers with
+  the Windows user, `netinet/in.h` gives the byte-order calls).
+- `asciiverse/win-curses/`: PDCurses' `curses.h` with ncurses' names
+  (`<ncurses.h>`, a real `getch()`, `ESCDELAY`).
+
+Changes for it:
+
+- `bugs.c`: the best score is kept in `%APPDATA%\bugs-i\best` on Windows,
+  which has no `HOME`.
